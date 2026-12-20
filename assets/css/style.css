@@ -4,6 +4,7 @@
     --text-main: #E0E0E0;
     --cyan: #00E5FF;
     --orange: #FF9100;
+    --purple-text: #c573ff;
     --purple: #9f15df;
 }
 
@@ -69,14 +70,14 @@ h1 {
 }
 
 .card h2 {
-    color:#9f15df;
+    color: var(--purple-text);
     font-family: "Comic Sans MS", "Comic Sans", cursive;
     font-size: 1.3rem;
     margin-bottom: 8px;
 }
 
 .card .highlight {
-    color: #9f15df;
+    color: var(--purple-text);
 }
 
 .stat-val {
@@ -89,8 +90,7 @@ h1 {
    Cursor
    =========================== */
 
-html,
-body * {
+html {
     cursor: url("../cursor/pawbeans-cursor-purple.png"), auto;
 }
 
@@ -239,7 +239,7 @@ label,
 }
 
 .project-group-title {
-    color:#9f15df;
+    color: var(--purple-text);
     font-size: 1.25rem;
     text-transform: uppercase;
     font-family:"Comic Sans MS", "Comic Sans", cursive;
@@ -275,7 +275,7 @@ label,
 }
 
 .project-card-title {
-    color:#9f15df;
+    color: var(--purple-text);
     font-size: 1.25rem;
     font-family:"Comic Sans MS", "Comic Sans", cursive;
     margin: 0 0 8px 0;
@@ -354,7 +354,7 @@ label,
 
 .project-link.github {
     background: var(--purple);
-    color: #000;
+    color: #fff;
     border: 2px solid rgba(159, 21, 223, 0.5);
 }
 
@@ -371,9 +371,9 @@ label,
     font-weight: 700;
     font-size: 0.85rem;
     text-transform: uppercase;
-    color: #666;
+    color: #aaa;
     border: 2px dashed #444;
-    cursor: default;
+    cursor: inherit;
 }
 
 /* Mobile */
@@ -458,7 +458,7 @@ label,
 }
 
 .blog-post-title {
-    color: #9f15df;
+    color: var(--purple-text);
     font-size: 1.25rem;
     font-family: "Comic Sans MS", "Comic Sans", cursive;
     margin: 0 0 8px 0;
@@ -468,7 +468,7 @@ label,
 }
 
 .blog-post-date {
-    color: #9f15df;
+    color: var(--purple-text);
     font-size: 0.85rem;
     display: block;
     margin-bottom: 10px;
@@ -503,7 +503,7 @@ label,
 
 .blog-read-more:hover,
 .blog-read-more:focus-visible {
-    color: #9f15df;
+    color: var(--purple-text);
     box-shadow: 0 0 10px rgba(159, 21, 223, 0.3);
     outline: none;
 }
@@ -566,7 +566,7 @@ label,
 }
 
 .blog-post-body h2 {
-    color: #9f15df;
+    color: var(--purple-text);
     font-family: "Comic Sans MS", "Comic Sans", cursive;
     font-size: 1.3rem;
     margin: 24px 0 12px 0;
@@ -633,7 +633,7 @@ label,
 
 .blog-back-link:hover,
 .blog-back-link:focus-visible {
-    color: #9f15df;
+    color: var(--purple-text);
     box-shadow: 0 0 10px rgba(159, 21, 223, 0.3);
     outline: none;
 }
@@ -739,7 +739,7 @@ label,
 
 .uses-card-title,
 .links-card-title {
-    color: #9f15df;
+    color: var(--purple-text);
     font-size: 1.1rem;
     font-family: "Comic Sans MS", "Comic Sans", cursive;
     margin: 0 0 8px 0;
@@ -782,7 +782,7 @@ label,
 }
 
 .links-section-title {
-    color: #9f15df;
+    color: var(--purple-text);
     font-size: 1.25rem;
     text-transform: uppercase;
     font-family: "Comic Sans MS", "Comic Sans", cursive;
@@ -808,7 +808,7 @@ label,
 
 .links-category {
     align-self: flex-start;
-    color: #9f15df;
+    color: var(--purple-text);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -981,6 +981,17 @@ label,
 
 @media (prefers-reduced-motion: reduce) {
     .error-404-link {
+        transition: none;
+    }
+}
+
+body a[href]:focus-visible {
+    outline: 2px solid #00FF66;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar a, .project-card, .project-link, .blog-read-more, .blog-back-link {
         transition: none;
     }
 }
