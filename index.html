@@ -3,11 +3,50 @@
 <head>
     <meta name="darkreader-lock">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskPuppy | Forensic Bio</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
-        /* PREVENTS SIDE-SCROLLING ON MOBILE FROM FLOATING IMAGES */
+        .pride-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 140px;
+            height: auto;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .pride-icon:first-child { right: calc(100% + 40px); }
+        .pride-icon:last-child { left: calc(100% + 40px); }
+
+        /* Keep both icons visible when the side gutters are too narrow. */
+        @media (max-width: 980px) {
+            .philosophy {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: center;
+                gap: 12px;
+            }
+            .pride-icon {
+                position: static;
+                transform: none;
+                width: min(80px, 100%);
+                justify-self: center;
+                grid-row: 1;
+            }
+            .philosophy .card { grid-column: 1 / -1; }
+        }
+        @media (max-width: 480px) {
+            .app-container h1 { font-size: 7vw; overflow-wrap: anywhere; }
+            .app-container .profile-frame {
+                flex: 0 1 100px;
+                min-width: 0;
+                height: auto;
+                aspect-ratio: 1;
+            }
+            .photo-container { align-items: center; }
+            .app-container .stat-grid { grid-template-columns: 1fr; }
+        }
         
 
         /* PRESERVED: THE ORGANIC PAW TRAIL - DARK READER LOCK */
@@ -39,7 +78,7 @@
         }
 
         .site-counter-label {
-            color: #9f15df;
+            color: var(--purple-text);
             font-size: 10px;
             font-weight: 900;
             letter-spacing: 0.8px;
@@ -134,16 +173,16 @@
     <div class="app-container">
         <div class="photo-container">
             <div class="profile-frame" style="border-color: #555;">
-                <img src="assets/images/blog/550-me-web.jpg" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
+                <img src="assets/images/blog/550-me-web.jpg" alt="Earlier portrait of Natani" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
                 <div class="frame-label" style="color:#aaa;">HISTORICAL</div>
             </div>
             <div class="profile-frame">
-                <img src="assets/images/blog/no-muzzle-web.jpg" class="current-photo-upside-down" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
+                <img src="assets/images/blog/no-muzzle-web.jpg" alt="Current portrait of Natani" class="current-photo-upside-down" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
                 <div class="frame-label" style="color:#00FF66;">CURRENT</div>
             </div>
             <div class="profile-frame" style="border-color: #9f15df;">
-                <img src="assets/images/blog/muzzle-web.jpg" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
-                <div class="frame-label" style="color: #9f15df;">PUPFEM</div>
+                <img src="assets/images/blog/muzzle-web.jpg" alt="Natani wearing a muzzle" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit: cover;">
+                <div class="frame-label" style="color: var(--purple-text);">PUPFEM</div>
             </div>
         </div>
 
@@ -153,18 +192,17 @@
         <div class="stat-grid">
             <div class="stat-card">
                 <span class="stat-val">600+ LBS</span>
-                <small style="color:#9f15df; font-weight:bold;">WEIGHT LOSS TRANSFORMATION</small>
+                <small style="color: var(--purple-text); font-weight:bold;">WEIGHT LOSS TRANSFORMATION</small>
             </div>
             <div class="stat-card">
                 <span class="stat-val">50 / 10</span>
-                <small style="color:#9f15df; font-weight:bold;">PRODUCTIVITY SCHEDULE</small>
+                <small style="color: var(--purple-text); font-weight:bold;">PRODUCTIVITY SCHEDULE</small>
             </div>
         </div>
 
-        <div style="position: relative; margin-bottom: 20px;">
+        <div class="philosophy" style="position: relative; margin-bottom: 20px;">
             
-            <img src="assets/icons/transgender.png" alt="Trans Pride" 
-                 style="position: absolute; right: calc(100% + 40px); top: 50%; transform: translateY(-50%); width: 140px; height: auto; opacity: 0.85; pointer-events: none;">
+            <img src="assets/icons/transgender.png" alt="Trans Pride" class="pride-icon" width="512" height="512">
 
             <div class="card" style="margin-bottom: 0;">
                 <h2>Technical Philosophy</h2>
@@ -172,8 +210,7 @@
                 <p>As a neurodivergent individual, I possess a <span class="highlight">'sensory superpower'</span> for identifying subtle inconsistencies and logical glitches that others often overlook. I apply a <span class="highlight">'measure twice, cut once'</span> philosophy—a discipline I’ve refined through the long-term management of my own health data.</p>
             </div>
 
-            <img src="assets/icons/autism.png" alt="Autism Pride" 
-                 style="position: absolute; left: calc(100% + 40px); top: 50%; transform: translateY(-50%); width: 140px; height: auto; opacity: 0.85; pointer-events: none;">
+            <img src="assets/icons/autism.png" alt="Autism Pride" class="pride-icon" width="512" height="512">
 
         </div>
 
